@@ -1,16 +1,14 @@
 /** @type {import('next').NextConfig} */
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig = {
-  reactStrictMode: true,
-  // Produces a fully static `out/` folder (plain HTML/CSS/JS) via
-  // `npm run build` — no Node.js server required at runtime. Deploy the
-  // `out/` folder to any static host: Vercel, Netlify, GitHub Pages,
-  // Cloudflare Pages, S3, or a plain Nginx server.
-  output: 'export',
-  images: {
-    // Static export can't use Next's on-demand image optimization
-    // (it needs a server), so images are served as-is instead.
-    unoptimized: true,
-  },
+    reactStrictMode: true,
+    output: "export",
+    images: {
+        unoptimized: true,
+    },
+    basePath: isProd ? "/portfolio" : "",
+    assetPrefix: isProd ? "/portfolio/" : "",
 };
 
 module.exports = nextConfig;
